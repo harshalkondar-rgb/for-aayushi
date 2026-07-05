@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aayushi 🌷</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Poppins,sans-serif;
+    background:linear-gradient(180deg,#ffe4e1,#ff69b4);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    text-align:center;
+    padding:20px;
+    z-index:10;
+}
+
+h1{
+    color:#d11a5b;
+    font-size:45px;
+}
+
+p{
+    color:#444;
+    font-size:20px;
+}
+
+button{
+    border:none;
+    border-radius:50px;
+    padding:14px 35px;
+    font-size:18px;
+    cursor:pointer;
+    margin:15px;
+}
+
+#yes{
+    background:#ff416c;
+    color:white;
+}
+
+#no{
+    background:white;
+    color:#ff416c;
+    border:2px solid #ff416c;
+}
+
+.emoji{
+    font-size:80px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    50%{transform:translateY(-20px);}
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:25px;
+    animation:float 6s linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+.page{
+    display:none;
+    text-align:center;
+    padding:20px;
+    z-index:20;
+}
+
+.page h2{
+    color:#d11a5b;
+    font-size:40px;
+}
+
+.next{
+    background:#ff416c;
+    color:white;
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="first">
+    <div class="emoji">🐻</div>
+    <h1>Will You Be My speacial person, Aayushi? 🌷</h1>
+    <p>I've been gathering courage to ask you this...</p>
+
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No</button>
+</div>
+
+<div class="page" id="story">
+    <div id="content"></div>
+    <button class="next" id="next">Next ➜</button>
+</div>
+
+<script>
+
+function heart(){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(h);
+
+    setTimeout(()=>{
+        h.remove();
+    },6000);
+}
+
+setInterval(heart,300);
+
+let no=document.getElementById("no");
+
+no.addEventListener("mouseover",move);
+no.addEventListener("touchstart",move);
+
+function move(){
+    no.style.position="fixed";
+    no.style.left=Math.random()*80+"vw";
+    no.style.top=Math.random()*80+"vh";
+}
+
+const pages=[
+`
+<div class="emoji">🥰</div>
+<h2>Yayyyy!</h2>
+<p>You just made me the happiest person today.</p>
+`,
+
+`
+<div class="emoji">🐱💕</div>
+<h2>For You</h2>
+<p>I wish I could hug you right now!</p>
+`,
+
+`
+<div class="emoji">🌷</div>
+<h2>Special</h2>
+<p>Every little moment with you feels special to me.</p>
+`,
+
+`
+<div class="emoji">✨</div>
+<h2>Truth</h2>
+<p>I may get nervous around you, but my feelings for you are real.</p>
+`,
+
+`
+<div class="emoji">💖</div>
+<h2>Dream</h2>
+<p>I would love to make beautiful memories with you.</p>
+`,
+
+`
+<div class="emoji">❤️🌹</div>
+<h2>Aayushi...</h2>
+<p>Will you be my special person forever?</p>
+`
+];
+
+let current=0;
+
+document.getElementById("yes").onclick=function(){
+    document.getElementById("first").style.display="none";
+    document.getElementById("story").style.display="block";
+    document.getElementById("content").innerHTML=pages[0];
+};
+
+document.getElementById("next").onclick=function(){
+
+    current++;
+
+    if(current<pages.length){
+        document.getElementById("content").innerHTML=pages[current];
+    }
+    else{
+        document.getElementById("content").innerHTML=
+        `
+        <div class="emoji">🎉❤️</div>
+        <h2>Thank You For Saying YES!</h2>
+        <p>This is the beginning of our beautiful story... ✨</p>
+        `;
+
+        document.getElementById("next").style.display="none";
+
+        for(let i=0;i<200;i++){
+            setTimeout(confetti,i*20);
+        }
+    }
+};
+
+function confetti(){
+    let c=document.createElement("div");
+    c.className="confetti";
+
+    const colors=["red","yellow","blue","pink","green","orange"];
+
+    c.style.background=
+        colors[Math.floor(Math.random()*colors.length)];
+
+    c.style.left=Math.random()*100+"vw";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+        c.remove();
+    },4000);
+}
+
+</script>
+
+</body>
+</html>
